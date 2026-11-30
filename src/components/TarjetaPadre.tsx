@@ -36,17 +36,18 @@ const styles = StyleSheet.create({
     width: "100%",
     alignItems: "center",
     borderWidth: 1,
-    borderColor: "#ccc",
+    borderColor: "#4e2f68",
+    backgroundColor: "#1d0736",
   },
   precio: {
     opacity: 0.7,
-    marginVertical: 10,
+    marginVertical: 10
   },
   controles: {
     flexDirection: "row",
     alignItems: "center",
     gap: 15,
-    backgroundColor: "transparent",
+    backgroundColor: "transparent"
   },
   resumenCard: {
     marginTop: 20,
@@ -55,6 +56,7 @@ const styles = StyleSheet.create({
     width: "100%",
     borderStyle: "dashed",
     borderWidth: 1,
-    borderColor: "#2e7d32",
+    backgroundColor: "#b888f0",
+    borderColor: "#572e7d"
   },
 });

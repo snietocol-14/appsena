@@ -15,13 +15,13 @@ export default function Boton({ titulo, onPress }: Props) {
 
 const styles = StyleSheet.create({
   boton: {
-    backgroundColor: "#2e7d32",
+    backgroundColor: '#572e7d',
     paddingHorizontal: 15,
     paddingVertical: 8,
     borderRadius: 5,
   },
   textoBoton: {
-    color: "#fff",
+    color: "#ffffff",
     fontSize: 18,
     fontWeight: "bold",
   },
