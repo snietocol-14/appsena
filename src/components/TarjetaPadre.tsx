@@ -21,7 +21,7 @@ export default function TarjetaPadre() {
       </ThemedView>
 
       <ThemedView style={styles.resumenCard}>
-        <ThemedText type="smallBold">Resumen del Pedido</ThemedText>
+        <ThemedText style={styles.resumenTitulo}>RESUMEN DEL PEDIDO</ThemedText>
         <ThemedText>Cantidad total: {cantidad}</ThemedText>
         <ThemedText>Total a pagar: $ {cantidad * PRECIO} COP</ThemedText>
       </ThemedView>
@@ -59,4 +59,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#b888f0",
     borderColor: "#572e7d"
   },
+  resumenTitulo: {
+    textAlign: "center",
+    fontWeight: "bold",
+    marginBottom: 10
+  }
 });
