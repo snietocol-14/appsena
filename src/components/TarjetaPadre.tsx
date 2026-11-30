@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { View, Text, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
+import { ThemedView } from "@/components/themed-view";
+import { ThemedText } from "@/components/themed-text";
 import Boton from "@/components/Boton";
 
 const PRECIO = 4000;
@@ -8,56 +10,51 @@ export default function TarjetaPadre() {
   const [cantidad, setCantidad] = useState(0);
 
   return (
-    <View style={styles.card}>
-      <Text style={styles.nombreProducto}>Toxiperro</Text>
-      <Text style={styles.precio}>$ {PRECIO} COP</Text>
+    <ThemedView style={styles.card}>
+      <ThemedText type="subtitle">Toxiperro</ThemedText>
+      <ThemedText style={styles.precio}>$ {PRECIO} COP</ThemedText>
 
-      <View style={styles.controles}>
-        <Boton titulo="-" onPress={() => setCantidad(Math.max(0, cantidad - 1))} />
-        <Text style={styles.cantidadTexto}>{cantidad}</Text>
-        <Boton titulo="+" onPress={() => setCantidad(cantidad + 1)} />
-      </View>
+      <ThemedView style={styles.controles}>
+        <Boton titulo="-" onPress={() => setCantidad((prev) => Math.max(0, prev - 1))} />
+        <ThemedText type="smallBold">{cantidad}</ThemedText>
+        <Boton titulo="+" onPress={() => setCantidad((prev) => prev + 1)} />
+      </ThemedView>
 
-      <Text style={styles.total}>Total: $ {cantidad * PRECIO} COP</Text>
-    </View>
+      <ThemedView style={styles.resumenCard}>
+        <ThemedText type="smallBold">Resumen del Pedido</ThemedText>
+        <ThemedText>Cantidad total: {cantidad}</ThemedText>
+        <ThemedText>Total a pagar: $ {cantidad * PRECIO} COP</ThemedText>
+      </ThemedView>
+    </ThemedView>
   );
 }
 
 const styles = StyleSheet.create({
   card: {
-    backgroundColor: "#ffffff",
     padding: 20,
     borderRadius: 10,
     width: "100%",
     alignItems: "center",
-    shadowColor: "#000000",
-    shadowOpacity: 0.1,
-    elevation: 3,
-  },
-  nombreProducto: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 5,
+    borderWidth: 1,
+    borderColor: "#ccc",
   },
   precio: {
-    fontSize: 16,
-    color: "#666",
-    marginBottom: 15,
+    opacity: 0.7,
+    marginVertical: 10,
   },
   controles: {
     flexDirection: "row",
     alignItems: "center",
     gap: 15,
+    backgroundColor: "transparent",
   },
-  cantidadTexto: {
-    fontSize: 18,
-    fontWeight: "bold",
-    marginHorizontal: 10,
-  },
-  total: {
-    fontSize: 16,
-    fontWeight: "bold",
-    marginTop: 15,
-    color: "#000000",
+  resumenCard: {
+    marginTop: 20,
+    padding: 15,
+    borderRadius: 8,
+    width: "100%",
+    borderStyle: "dashed",
+    borderWidth: 1,
+    borderColor: "#2e7d32",
   },
 });

@@ -1,28 +1,27 @@
 import TarjetaPadre from "@/components/TarjetaPadre";
-import { View, Text, StyleSheet } from "react-native";
+import { StyleSheet } from "react-native";
+import { ThemedView } from "@/components/themed-view";
+import { ThemedText } from "@/components/themed-text";
 
 const Inicio = () => {
   return (
-    <View style={styles.container}>
-      <Text style={styles.titulo}>App Pedidos</Text>
+    <ThemedView style={styles.container}>
+      <ThemedText type="title" style={styles.titulo}>App Sena</ThemedText>
       <TarjetaPadre />
-    </View>
+    </ThemedView>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: "#f5f5f5",
     alignItems: "center",
     justifyContent: "center",
     padding: 20,
   },
   titulo: {
-    fontSize: 24,
-    fontWeight: "bold",
     marginBottom: 20,
-    color: "#333",
+    textAlign: "center",
   },
 });
 
